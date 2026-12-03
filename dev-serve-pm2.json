@@ -1,0 +1,20 @@
+{
+  "apps": [
+    {
+      "name": "serve-site-dev",
+      "script": "serve.js",
+      "args": ["3555"],
+      "watch": ["serve.js"],
+      "windowsHide": true
+    },
+    {
+      "name": "serve-dev-jekyll-watch",
+      "script": "/usr/bin/bundle",
+      "interpreter": "none",
+      "cwd": "jekyll/blog",
+      "args": ["exec", "jekyll", "build", "--watch", "-d", "../../docs/blog"],
+      "env": { "JEKYLL_ENV": "production" },
+      "windowsHide": true
+    }
+  ]
+}

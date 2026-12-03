@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.6.1 -->
+<title>Reddit-analytics: Daily NLP via API on posts from various subreddits to produce data visualization | Ankit Gyawali&#39;s Blog</title>
+<meta name="generator" content="Jekyll v3.5.2" />
+<meta property="og:title" content="Reddit-analytics: Daily NLP via API on posts from various subreddits to produce data visualization" />
+<meta name="author" content="mail@ankitgyawali.com" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="NLP to visualize sentiments on medium/longer timeframes using reddit comments as data source." />
+<meta property="og:description" content="NLP to visualize sentiments on medium/longer timeframes using reddit comments as data source." />
+<link rel="canonical" href="https://blog.ankitgyawali.com/blog/2017/11/28/Reddit-Analytics-Site/" />
+<meta property="og:url" content="https://blog.ankitgyawali.com/blog/2017/11/28/Reddit-Analytics-Site/" />
+<meta property="og:site_name" content="Ankit Gyawali&#39;s Blog" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2017-11-28T00:00:00-05:00" />
+<script type="application/ld+json">
+{"headline":"Reddit-analytics: Daily NLP via API on posts from various subreddits to produce data visualization","url":"https://blog.ankitgyawali.com/blog/2017/11/28/Reddit-Analytics-Site/","dateModified":"2017-11-28T00:00:00-05:00","datePublished":"2017-11-28T00:00:00-05:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.ankitgyawali.com/blog/2017/11/28/Reddit-Analytics-Site/"},"author":{"@type":"Person","name":"mail@ankitgyawali.com"},"description":"NLP to visualize sentiments on medium/longer timeframes using reddit comments as data source.","@type":"BlogPosting","@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/blog/assets/main.css"></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper">
+    <a class="site-title" rel="author" href="/blog/">Ankit Gyawali&#39;s Blog</a>
+  </div>
+
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <p class="back-home"><a href="/blog/">&larr; Back to blog</a></p>
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Reddit-analytics: Daily NLP via API on posts from various subreddits to produce data visualization</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2017-11-28T00:00:00-05:00" itemprop="datePublished">Nov 28, 2017
+      </time>• <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">mail@ankitgyawali.com</span></span></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>This post will contain recordings of some reflections after deployment of my most recent project, <a href="https://github.com/ankitgyawali/reddit-analytics">reddit-analytics</a>.</p>
+
+<h2 id="heading-idea">Idea</h2>
+
+<p>I have been meaning to get my hands dirty with a machine learning related project for a while now. And I was putting it off, telling myself I will actually start a project once I get a new laptop with dedicated GPU until I found a reason not to. (I could always ssh into amazon ec2s dedicated for ml but then, not developing on localhost=puke)</p>
+
+<p>Enter Rosette API, a NLP as a service provider.</p>
+
+<p>I found out about it on /r/python while I was browsing for python based ML libraries. I was looking forward to starting a new personal project at the time and this seemed like the perfect gateway into machine learning since I would get to learn and use the power of NLP without having to deploy classifier (although implementing and fine tuning the classifier would be more valuable from knowledge gain perspective). My rough estimation showed that the free tier provided by Rosette API, 10k free calls every month was enough for the project. I would eventually then switch from Rosette API by running a native NLP classifier on one of my reliable ec2 instances.</p>
+
+<p>Thus <code class="highlighter-rouge">reddit-analytics</code> came to fruition.</p>
+
+<h2 id="heading-implementation">Implementation</h2>
+
+<p>The implementation portion turned out to be simple, my rough time estimate: I probably spent around 150 hours on the project. Not bad considering in between those hours probably around mid project was a gap of ~1.5 months. I couldn't complete <code class="highlighter-rouge">reddit-analytics</code> on one sprint of coding session over weeks because I had to switch my contracting job in between. This break slowed my velocity &amp; my intentions towards the project. Oops!</p>
+
+<p>When I first started out, I had just finished <code class="highlighter-rouge">reddit-timestamp-bot</code> project, and in my mind I was looking to explore other cool stuff that could be done with reddit's API. As soon as I started looking into Rosette API and consequently NLPs, I realized I wanted to do time based analysis on reddit's post.</p>
+
+<p>A quick google fu returned search results that had similar projects ideas but they were not time based analysis, not exactly what I was looking for. I finally double checked /r/dataisbeautiful &amp; /r/internetisbeautiful just to be sure I wasn't re-inventing something. My project idea simple: <code class="highlighter-rouge">reddit-analytics</code> would serve as a tool for various moderators of subreddit, to perform easy analytics on their subreddit data by letting them query against time based metadata about their subreddit posts.</p>
+
+<p><em>Eventually, I would realize time based analysis can be done much easily with ELK stack by elastic.co. Kibana does an awesome job of visualizing your data while providing decent granularity on the visuals. But the Tradeoff of using kibana versus implementing your own visuals being something along the lines of: If your data is a distant star, and analytics is your telescope, would you like to buy a set of most commonly used lens to look into your data, or would you like to create your own lens from scratch so you control every bit of that telescope's processing?</em></p>
+
+<h3 id="heading-further-implementation-details">Further Implementation Details:</h3>
+
+<h4 id="heading-i-wrote-up-a-scraper-using-python-why-python-instead-of-node-js">I wrote up a scraper using python. Why python instead of node js?</h4>
+<ul>
+  <li>It was a batch type scraping that didnt need node's asynchonisity goodness</li>
+  <li><code class="highlighter-rouge">praw</code> seemed better to interact with reddit api compared to some npm module I found</li>
+  <li>python has native sqlite binding, so it can easily initialize the metadata table and store the metadata in chunks throughout the day without dependencies. (I indexed the timestamp field, since our only lookups are going to be based off of timestamps.)</li>
+  <li>Reproducibility - If some data scientist who is not a web dev by profession wants to use just the scraper, they most likely will have an easier time setting it up via python.</li>
+</ul>
+
+<h4 id="heading-i-wrote-the-api-using-node-js-why-node-js-instead-of-python">I wrote the API using node js. Why node js instead of python?</h4>
+<ul>
+  <li>Node js is much more suited for writing API's with easy middleware integration and async tasks to query the database.</li>
+  <li>I implemented a simple caching layer on top of Node JS APIs so the database query would get cached every hour.</li>
+  <li>Eventually it would be easy to scale the API's with login system or combine it with other microservice.</li>
+</ul>
+
+<h4 id="heading-i-wrote-the-front-end-using-angularjs-why">I wrote the Front End using Angular.js. Why?</h4>
+<ul>
+  <li>While I could have stuck with vannilla javascript and d3.js, I wasn't looking forward to setting everything up myself manually. This project was intended for me to learn about NLP not front end technologies!</li>
+  <li>Angualr js has awesome d3 &amp; nvd3 bindings.</li>
+  <li>The application would be a SPA.</li>
+  <li>Some details about front end:
+    <ul>
+      <li>I spent the most time writing the factories and controller for data visualization. The angular app itself has logic to cache the cached data from API into localstorage and  check if the data is stale to optimize our data flow further.</li>
+      <li>The angular app is divided into various factories which does chunks of jobs: dataprocessorfactory (normalize api data), charftactory(convert normalized data to chart compatible object), datadecoratorfactory(provide green/red or other colors based on sentiments) and controllers that actually uses those factory to load the data into graph.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="heading-setting-up-the-application">Setting up the application:</h3>
+<ul>
+  <li>The python scraper runs as a cron job every 8 hours (yay <code class="highlighter-rouge">crontab -e</code>), dumping metadata into a sqlite database.</li>
+  <li>The API runs with <code class="highlighter-rouge">pm2</code> an awesome node process manager.</li>
+  <li>The files are hosted on an amazon <code class="highlighter-rouge">ec2</code> instance behind an <code class="highlighter-rouge">elb</code>.</li>
+</ul>
+
+<h3 id="heading-findings-about-reddit-comments">Findings about reddit comments:</h3>
+
+<p>Any interesting results from the weekly analysis? Yes.</p>
+
+<ul>
+  <li>Comments on <code class="highlighter-rouge">/r/politics</code> &amp; <code class="highlighter-rouge">/r/worldnews</code> were categorized with high number of <strong>neutral</strong> comments. On the other side <code class="highlighter-rouge">/r/videos</code> usually encouraged <strong>positive</strong> comments while, comments on <code class="highlighter-rouge">/r/askreddit</code> were mostly either <strong>negative</strong> or <strong>positive</strong>. Quick follow up on askreddit posts for negative visuals showed, the askreddit questions were somewhat morbid questions(!) with similar answers or had a lot of good natured self depreating humour in comments that were categorized as negative.</li>
+  <li>Around, thanksgiving time, the number of "green" comments in <code class="highlighter-rouge">/r/all</code> was higher than other week's timesets. It will be interesting to see if the trends for various subreddits that appeared on the timeset of thanksgiving week appear again on timeset of christmas week!</li>
+</ul>
+
+<h2 id="heading-reflections">Reflections</h2>
+
+<p>Looking back this was a valuable project because it made me realize couple of important things that might be worh sharing:</p>
+
+<ul>
+  <li>
+    <p>Machinelearning is fun &amp; powerful! I knew that, we all know that. But harnessing classifiers as API based service so its easily available to all the hobbyists would be even more useful. This was a very small subset of use case, and we were able to create such a powerful tool with only ~150 hours spent! I think one of the main things that's stopping people from doing ML related projects is computing hosepower required for good classifier (aside from the willingness to spend time learning &amp; fine tuning ML techniques). 
+<em>If those are abstracted out as a simple API service and documentation so every John Doe can come up with and implement project ideas we would have a bigger pool of ml related projects.</em></p>
+
+    <p>Obviously API based classifiers wouldn't provide the enthusiasts fine grained level of control that running your own classifier would but it would get them drawing projects nonetheless.</p>
+  </li>
+  <li>Exercising with complex json schema structure is a good practice to identify possible ways you can visualize your data. Consequently, it is important to design &amp; determine the nestedness and overall strcuture for your data so it can eventually be used in a verstaile way by referencing it directly instead of having to clone it under a different structure. Usually, analytics involve decent amount of data and optimizing is important if the plan is to do the data processing on fron-end browser instead of server.</li>
+  <li>Importance of modular programming, because sometimes life happens and you might have to take a break during your project!</li>
+</ul>
+
+<h3 id="heading-links">Links</h3>
+<ul>
+  <li><a href="https://github.com/ankitgyawali/reddit-analytics">Github</a></li>
+  <li><a href="https://reddit-analytics.us">Actual Site</a></li>
+</ul>
+
+  </div>
+
+  <p class="back-home"><a href="/blog/">&larr; Back to blog</a></p>
+
+  <a class="u-url" href="/blog/2017/11/28/Reddit-Analytics-Site/" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/blog/"></data>
+
+  <div class="wrapper footer-row">
+    <ul class="social-media-list">
+      <li><a class="icon-home" href="/">Main site</a></li>
+      <li><a class="icon-github" href="https://github.com/ankitgyawali">GitHub</a></li>
+      <li><a class="icon-linkedin" href="https://www.linkedin.com/in/ankitgyawali">LinkedIn</a></li>
+    </ul>
+  </div>
+
+</footer>
+</body>
+
+</html>

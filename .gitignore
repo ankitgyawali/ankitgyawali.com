@@ -1,0 +1,11 @@
+# Build output
+_site/
+.sass-cache/
+.jekyll-metadata
+
+# Installed gems and local Bundler settings
+vendor/
+.bundle/
+
+.DS_Store
+.env

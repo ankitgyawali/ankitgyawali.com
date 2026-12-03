@@ -1,0 +1,167 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+
+// Colors match the previous blog.ankitgyawali.com design.
+$text-color: #333;
+$grey-color: #555;
+$grey-color-light: #e8e8e8;
+$brand-color: #0077cc;
+$background-color: #f9f9f9;
+$link-visited: #4a6b82;
+$link-underline: #ffd18d;
+$accent: #ff9900;
+
+@import "minima";
+
+html { background: $background-color; }
+body { background: transparent; }
+
+img { height: auto; }
+
+// Full-width layout: a white panel on a plain off-white background.
+.wrapper {
+  max-width: none;
+  padding-right: 26px;
+  padding-left: 26px;
+}
+.page-content {
+  background: #fff;
+  box-shadow: 0 0 9px #adadad;
+  padding: 12px 26px 26px 36px;
+
+  .wrapper { padding: 0; }
+}
+@media screen and (min-width: 1200px) {
+  .page-content { margin: 0 12%; }
+}
+
+// Header: centered title.
+.site-header {
+  background: transparent;
+  border: 0;
+  text-align: center;
+  padding: 16px 0 32px;
+}
+.site-title,
+.site-title:visited {
+  float: none;
+  margin: 0;
+  color: $text-color;
+}
+.site-title:hover {
+  background: $accent;
+  text-decoration: none;
+}
+
+// Footer: a centered row of social links that wraps on small screens.
+.site-footer {
+  border: 0;
+  padding: 20px 0;
+
+  .footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 24px;
+  }
+  .social-media-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
+    margin: 0;
+
+    li { margin: 0; padding: 0; }
+  }
+  // Icons are embedded here, so there is no separate icon file to load.
+  // The mask takes the link's text color, including on hover.
+  .social-media-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+
+    &::before {
+      content: "";
+      flex: none;
+      width: 16px;
+      height: 16px;
+      background-color: currentColor;
+    }
+  }
+  .icon-home::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1 0 8h2v7h4v-4h4v4h4V8h2z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1 0 8h2v7h4v-4h4v4h4V8h2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .icon-github::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0C3.58 0 0 3.582 0 8c0 3.535 2.292 6.533 5.47 7.59.4.075.547-.172.547-.385 0-.19-.007-.693-.01-1.36-2.226.483-2.695-1.073-2.695-1.073-.364-.924-.89-1.17-.89-1.17-.725-.496.056-.486.056-.486.803.056 1.225.824 1.225.824.714 1.223 1.873.87 2.33.665.072-.517.278-.87.507-1.07-1.777-.2-3.644-.888-3.644-3.953 0-.873.31-1.587.823-2.147-.09-.202-.36-1.015.07-2.117 0 0 .67-.215 2.2.82.64-.178 1.32-.266 2-.27.68.004 1.36.092 2 .27 1.52-1.035 2.19-.82 2.19-.82.43 1.102.16 1.915.08 2.117.51.56.82 1.274.82 2.147 0 3.073-1.87 3.75-3.65 3.947.28.24.54.73.54 1.48 0 1.07-.01 1.93-.01 2.19 0 .21.14.46.55.38C13.71 14.53 16 11.53 16 8c0-4.418-3.582-8-8-8'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0C3.58 0 0 3.582 0 8c0 3.535 2.292 6.533 5.47 7.59.4.075.547-.172.547-.385 0-.19-.007-.693-.01-1.36-2.226.483-2.695-1.073-2.695-1.073-.364-.924-.89-1.17-.89-1.17-.725-.496.056-.486.056-.486.803.056 1.225.824 1.225.824.714 1.223 1.873.87 2.33.665.072-.517.278-.87.507-1.07-1.777-.2-3.644-.888-3.644-3.953 0-.873.31-1.587.823-2.147-.09-.202-.36-1.015.07-2.117 0 0 .67-.215 2.2.82.64-.178 1.32-.266 2-.27.68.004 1.36.092 2 .27 1.52-1.035 2.19-.82 2.19-.82.43 1.102.16 1.915.08 2.117.51.56.82 1.274.82 2.147 0 3.073-1.87 3.75-3.65 3.947.28.24.54.73.54 1.48 0 1.07-.01 1.93-.01 2.19 0 .21.14.46.55.38C13.71 14.53 16 11.53 16 8c0-4.418-3.582-8-8-8'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .icon-linkedin::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13.632 13.635h-2.37V9.922c0-.886-.018-2.025-1.234-2.025-1.235 0-1.424.964-1.424 1.96v3.778h-2.37V6H8.51v1.04h.03c.318-.6 1.092-1.233 2.247-1.233 2.4 0 2.845 1.58 2.845 3.637v4.188zM3.558 4.955c-.762 0-1.376-.617-1.376-1.377 0-.758.614-1.375 1.376-1.375.76 0 1.376.617 1.376 1.375 0 .76-.617 1.377-1.376 1.377zm1.188 8.68H2.37V6h2.376v7.635zM14.816 0H1.18C.528 0 0 .516 0 1.153v13.694C0 15.484.528 16 1.18 16h13.635c.652 0 1.185-.516 1.185-1.153V1.153C16 .516 15.467 0 14.815 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13.632 13.635h-2.37V9.922c0-.886-.018-2.025-1.234-2.025-1.235 0-1.424.964-1.424 1.96v3.778h-2.37V6H8.51v1.04h.03c.318-.6 1.092-1.233 2.247-1.233 2.4 0 2.845 1.58 2.845 3.637v4.188zM3.558 4.955c-.762 0-1.376-.617-1.376-1.377 0-.758.614-1.375 1.376-1.375.76 0 1.376.617 1.376 1.375 0 .76-.617 1.377-1.376 1.377zm1.188 8.68H2.37V6h2.376v7.635zM14.816 0H1.18C.528 0 0 .516 0 1.153v13.694C0 15.484.528 16 1.18 16h13.635c.652 0 1.185-.516 1.185-1.153V1.153C16 .516 15.467 0 14.815 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  a,
+  a:visited { color: $grey-color; text-decoration: none; }
+  a:hover { color: $text-color; background: rgba($accent, 0.7); text-decoration: none; }
+}
+// Links inside text: blue with a pale dotted underline.
+.post-content a {
+  text-decoration: underline dotted $link-underline;
+}
+.post-content a:visited { color: $link-visited; }
+.post-content a:hover {
+  color: $text-color;
+  background: rgba($accent, 0.7);
+}
+
+// "Back to home" link above and below each post.
+.back-home a {
+  display: inline-block;
+  padding: 4px 0;
+  text-decoration: underline dotted $link-underline;
+}
+.back-home a:visited { color: $brand-color; }
+.back-home a:hover {
+  color: $text-color;
+  background: rgba($accent, 0.7);
+}
+
+// Home and All Posts: a bulleted list per year.
+.home {
+  padding-bottom: 4px;
+  border-bottom: 3px solid $text-color;
+
+  .page-heading {
+    padding-bottom: 8px;
+    border-bottom: 5px solid $text-color;
+  }
+  .post-list-heading { margin-top: 24px; }
+  .post-list { list-style: disc; margin-left: 1.2em; }
+  .post-list > li { margin-bottom: 8px; }
+  .post-link { display: inline; font-size: 1em; color: $text-color; }
+  .post-link:hover { background: rgba($accent, 0.7); text-decoration: none; }
+  .post-meta { float: right; color: $text-color; }
+}
+
+// Like the previous site: centered headings and no dates up to 1200px.
+@media screen and (max-width: 1200px) {
+  .home .page-heading,
+  .home .post-list-heading { text-align: center; }
+  .home .post-meta { display: none; }
+}
+
+// Keep the icons visible in high-contrast (forced colors) mode.
+@media (forced-colors: active) {
+  .site-footer .social-media-list a::before { background-color: LinkText; }
+}
+
+// Let wide tables scroll on small screens instead of widening the page.
+@media screen and (max-width: 800px) {
+  .post-content table {
+    display: block;
+    overflow-x: auto;
+  }
+}
